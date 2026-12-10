@@ -133,6 +133,14 @@ jobs:
             gh release delete-asset nightly "$name" --yes
           done < old-apks.txt
 
+      - name: Move nightly tag to the built commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/nightly" \
+            -f sha="$GIT_SHA" -F force=true
+
       - name: Update nightly release details
         env:
           GH_TOKEN: ${{ github.token }}

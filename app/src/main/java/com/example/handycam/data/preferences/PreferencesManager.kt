@@ -37,6 +37,7 @@ class PreferencesManager(private val context: Context) {
         val AVC_BITRATE = intPreferencesKey("avc_bitrate")
         val USE_SCREEN_CAPTURE = booleanPreferencesKey("use_screen_capture")
         val IS_STREAMING = booleanPreferencesKey("is_streaming")
+        val PREVIEW_FILL_SCREEN = booleanPreferencesKey("preview_fill_screen")
         val HTTPS_RUNNING = booleanPreferencesKey("https_running")
     }
 
@@ -54,6 +55,7 @@ class PreferencesManager(private val context: Context) {
             AppSettings(
                 host = preferences[PreferenceKeys.HOST] ?: "0.0.0.0",
                 streamingPort = preferences[PreferenceKeys.STREAMING_PORT] ?: 4747,
+                httpPort = preferences[PreferenceKeys.HTTP_PORT] ?: 8080,
                 camera = preferences[PreferenceKeys.CAMERA] ?: "back",
                 isStreaming = preferences[PreferenceKeys.IS_STREAMING] ?: false,
                 useScreenCapture = preferences[PreferenceKeys.USE_SCREEN_CAPTURE] ?: false
@@ -73,6 +75,12 @@ class PreferencesManager(private val context: Context) {
             )
         }
 
+    val previewFillScreenFlow: Flow<Boolean> = preferencesFlow.map { it[PreferenceKeys.PREVIEW_FILL_SCREEN] ?: true }
+
+    suspend fun updatePreviewFillScreen(fillScreen: Boolean) {
+        dataStore.edit { it[PreferenceKeys.PREVIEW_FILL_SCREEN] = fillScreen }
+    }
+
     suspend fun updateHost(host: String) {
         dataStore.edit { preferences ->
             preferences[PreferenceKeys.HOST] = host
@@ -82,6 +90,12 @@ class PreferencesManager(private val context: Context) {
     suspend fun updateStreamingPort(port: Int) {
         dataStore.edit { preferences ->
             preferences[PreferenceKeys.STREAMING_PORT] = port
+        }
+    }
+
+    suspend fun updateHttpPort(port: Int) {
+        dataStore.edit { preferences ->
+            preferences[PreferenceKeys.HTTP_PORT] = port
         }
     }
 
