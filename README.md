@@ -3,10 +3,9 @@ HandyCam is a Free Libre Open Source Software that works as a replacement client
 The purpose of HandyCam is to allow you to use any reasonably recent smartphone as a mobile webcam with OBS.
 
 ## Features
-- Select any quality settings your camera supports (including high FPS for slow motion)
-- Stream low latency video to OBS
-- Stream audio to OBS
-- Stream screen to OBS
+- Select any quality settings your camera supports (including high FPS)
+- Stream low latency video + audio to OBS
+- Stream phone screen to OBS
 - H.264/AVC, HEVC/H.265 and MJPEG video
 - Optional HEVC HLG10 HDR camera capture on supported devices
 - Automatic Discovery of running HandyCam Servers in the Droidcam OBS Plugin
@@ -16,6 +15,7 @@ The purpose of HandyCam is to allow you to use any reasonably recent smartphone 
 - Dark and light Theme depending on System Theme
 
 Note: It's not possible to start the camera stream from the api if the app is not in the foreground <br>
+Some features are mutually exclusive.
 
 ## Installation
 Install the Droidcam OBS Plugin from [here](https://github.com/dev47apps/droidcam-obs-plugin/releases) or [here](https://droidcam.app/obs/#top) and connect via the Wifi IP of your smartphone or via USB by turning on Android USB Debugging. 
